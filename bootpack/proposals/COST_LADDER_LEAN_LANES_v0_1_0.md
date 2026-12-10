@@ -15,9 +15,9 @@ than five minutes is a recall (R1j). Read it again before you act on it.
 R30 rung 4 in the source says a lane is only for a large batch of
 independent items (start value: 10 or more).
 
-A later order from the Human Conductor (2026-12-09) says: use small-model
-lanes for checks every time, use DreamerOS every time, and use every free
-tool before a paid one. His words are kept in the private record.
+A later owner order says: use small-model lanes for checks every time, use
+DreamerOS every time, and use every free tool before a paid one. The order,
+its date and its words are kept in the private record.
 
 Both orders want the same thing: the same truth for less cost. They differ
 on one point only. R30 treats a lane as costly. The later order treats a
