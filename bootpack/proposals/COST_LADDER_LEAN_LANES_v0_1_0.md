@@ -1,8 +1,8 @@
 # Cost ladder and small-model lanes, one rule (PROPOSED v0.1.0)
 
-STATUS: PROPOSED. UNRATIFIED. NOT IN FORCE. The Human Conductor ratifies canon.
-This file is not read by the build. It changes no rule. It does not change
-bootpack/SOURCE-dreameros-boot-canon.md.
+STATUS: RATIFIED by the owner in chat and applied to the source as v2.8.0.
+The text below is kept as written when it was a proposal. This file is not
+read by the build.
 
 Receipt zero and author session: recorded in DreamerOS.
 Base: origin/main 9451897 (source v2.7.0).
