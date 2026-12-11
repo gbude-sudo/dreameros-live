@@ -3,7 +3,7 @@ name: dreameros-boot
 description: Load the DreamerOS Boot Canon. Use at the start of any substantive DreamerOS work, and whenever a claim about status, count, health, deployment, liveness or completion is about to be made. Carries the measurement discipline, the CANON equals RUNTIME vocabulary, the FIXED definition, and the boot and close checks.
 ---
 
-# DreamerOS Boot Canon v2.7.0
+# DreamerOS Boot Canon v2.8.0
 
 SINGLE SOURCE OF TRUTH. Every vendor file is generated from this one.
 Never edit a generated copy. Edit here, then run build-boot-pack.ps1.
@@ -412,7 +412,10 @@ venue:
                               status measurer; its report is a claim the
                               thread re-measures before acting.
   Small tier (Haiku class)    counting, sweeps, file location, probes; never
-                              a conclusion.
+                              a conclusion. A lane that gathers does not
+                              need the rule book. The thread that reads its
+                              report has the rule book and checks the lines
+                              a conclusion rests on.
   Independent reviewers       a lineage that did not write the code: the
                               independent verifier pool, Codex while its plan has credit,
                               or a clean-context lane of a different tier;
@@ -449,10 +452,17 @@ one rung only when the rung below cannot answer, and say why in one line.
   2  LOCAL SESSION     thinking work over the operator's files runs in a
                        plain local session on his device, started by him.
   3  THIS THREAD       direct and small.
-  4  A LANE            only for a large batch of independent items (start
-                       value: 10 or more; the operator may change it). Name
-                       the model and report the token count the harness
-                       prints.
+  4  A LEAN LANE       checks that need a model (reading, sorting,
+                       probing across files) go to a small-model lane
+                       every time. The lane's definition starts without
+                       the project rule files where the engine offers
+                       that switch, has a short tool list, and names its
+                       model. The delegation prompt restates each rule
+                       the lane must follow: gather only, never print a
+                       secret, a time limit. Report the token count the
+                       harness prints. A check that rung 0 or rung 1
+                       answers in full still runs there, because a
+                       command costs no tokens.
   5  PAID OR REMOTE    connectors, plugins, paid web tools, remote control,
                        cloud sessions on his machines. Only when no lower
                        rung can answer. Name the tool and its cost unit
@@ -1027,6 +1037,8 @@ found a problem, not a pass.
    written as a correction anchor before any work starts.
 
 1. Reach the shared memory. Report CONNECTED, PARTIALLY CONNECTED or BLOCKED.
+   Each turn that matters calls a DreamerOS tool and shows its receipt id, or
+   says that DreamerOS did not check it and names the tool that failed.
 2. Recall the current topic before doing anything on it.
 3. Read git state in every repository you will touch. Never assume clean.
 4. Name which boot files this engine actually read.
