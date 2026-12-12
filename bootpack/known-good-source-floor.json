@@ -1,6 +1,6 @@
 {
-  "minimum_version": "2.8.0",
-  "semantic_sha256": "7e2d8d0a9cf7713e4df0b8dadc0c9f6149c5ba686c3c0bc0b146f2ab06edf4ef",
+  "minimum_version": "2.9.0",
+  "semantic_sha256": "895eb6a6b9fb53ab3d9382f8a696a0028e9412516c6ea21a763f9b0cf382ddbd",
   "measured_from": "Public-safe source draft. Review required before use as an approved source floor.",
   "required_clauses": [
     "## LAYER 0 - AUTHORITY. SETTLE THIS BEFORE ANYTHING ELSE.",

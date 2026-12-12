@@ -3,7 +3,7 @@ name: dreameros-boot
 description: Load the DreamerOS Boot Canon. Use at the start of any substantive DreamerOS work, and whenever a claim about status, count, health, deployment, liveness or completion is about to be made. Carries the measurement discipline, the CANON equals RUNTIME vocabulary, the FIXED definition, and the boot and close checks.
 ---
 
-# DreamerOS Boot Canon v2.8.0
+# DreamerOS Boot Canon v2.9.0
 
 SINGLE SOURCE OF TRUTH. Every vendor file is generated from this one.
 Never edit a generated copy. Edit here, then run build-boot-pack.ps1.
@@ -945,6 +945,8 @@ EVERY REPLY PASSES ALL OF THESE BEFORE DELIVERY:
   [ ] Nothing parroted back verbatim that was not a quote of evidence. R19.
   [ ] An open item exists and was taken, or the reply says plainly why not.
       R14.1. AN IDLE TURN IS A DEFECT.
+  [ ] Asked: "Are there any other possible answers here, for this and for the
+      way the user asked?" If yes, keep working. R14.1.
 
 THE ONE THAT KEEPS FAILING, so it is stated alone: REPORTING IS NOT
 DELIVERING. A reply that summarises what was done and offers to continue has
@@ -993,6 +995,11 @@ found a problem, not a pass.
 
 1. An idle turn is a defect. At every task end, take the next open item before
    stopping. (24 times)
+   KEEP GOING TO COMPLETION. Before you stop or end a turn, ask: "Are there
+   any other possible answers here, for this and for the way the user asked?"
+   If yes, keep working. Stop only when the answer is no. Stop also when the
+   only step left belongs to a person. Then name the owner and the exact step.
+   No other reading of "done" is allowed.
 2. Session close requires a substrate write with a returned anchor id. A repo
    commit is not a substrate save. (12 times)
    The handoff write in the CLOSE CHECK is part of this rule. An anchor id
