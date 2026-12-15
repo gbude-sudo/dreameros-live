@@ -1,9 +1,9 @@
-DreamerOS Boot Pack v2.9.0
-source sha256 895eb6a6b9fb53ab3d9382f8a696a0028e9412516c6ea21a763f9b0cf382ddbd  SOURCE-dreameros-boot-canon.md
+DreamerOS Boot Pack v2.10.0
+source sha256 c2526789034d699f30fee369109a3fd13cce94ca6c24bc63069ce905809a6b10  SOURCE-dreameros-boot-canon.md
 generated outputs:
-  a937eece0a658a3b6088a53f309b61d8bea3af8eb4911cdad7e05db95689eae1  claude\CLAUDE.md.block
-  d58c4c497e595fe03358fe1e2075cc894a2d0f86098182c23211922454d21c52  codex\AGENTS.md.block
-  66f4fb549f3d0ad8377e8ff5951da6de3f2601b82a66d35257300de7fc262005  cursor\dreameros-boot-canon.mdc
+  6cb02ed97819985b1f0f61e886abc09a4975bf2276760f97e3199ffcc25626d3  claude\CLAUDE.md.block
+  c8143f93d42b223ec10f0e50a517ca7c1e95b70be43bd3e6b80b366af991c474  codex\AGENTS.md.block
+  e14f9981aa9d619c55d174c65177ffceb832ed6a9d1a36794007bd0854eb6cfa  cursor\dreameros-boot-canon.mdc
   6b107c009150e39d60dd6620fb7771813dc4182b048dac0b1793239e07c667bf  project\DREAMEROS_BOOT_CANON_POINTER.md.block
   b1c91167c9ea43dc37a192e73925a342eba215f6b6cceedabfd8edd265d6c69a  cursor\dreameros-project-pointer.mdc
   b0c6b2875fb907b405f10bb42e3379a00634ad6a52f9bcc9628e7e9a2e6887df  cursor\dreameros-global-plugin-pointer.mdc
@@ -16,7 +16,7 @@ generated outputs:
   6e435334f6661a4acb7dccce3dc4bd17370c62dd581c9a12936919126254a53c  project-oauth\claude.mcp.json
   8c1744a83137ca920936a968da160ccea282823b7e7a2ecdff63f7f6653bdf87  project-oauth\cursor.mcp.json
   44bafafdb604f2ae5dd29c858c1564cea748ce3962ebffd35e3c08b46f99bf8b  project-oauth\codex.config.toml
-  8601aa33968c9cffffab8f38b67a23efa53656b813bbe0172ac55a79f36b50f4  skill\dreameros-boot\SKILL.md
-  fbc9879f91c3d470055a6ba336e28bbf8ff826bdea15d34f3aa96a910979929d  paste\PASTE-INTO-ANY-LLM.txt
-  11d1a2533ebbb79933d809f6571049d33fba7e25474be5e2a96125760cf527bb  runtime\dreameros-boot-canon-stable-prefix.json
-  2be981d99e9769e0738c46c2ca35fcb8c7fe2480fdbaa0194d6cfdaf53395951  manifest\dreameros-boot-canon.json
+  2ff7c79adb4ad7f11396159715ab465692efa55dfdef8c8b99b26e2805f805b7  skill\dreameros-boot\SKILL.md
+  8d2c1be1efe75a7559305a5f34e1732b6e1c314e1f56bc09f271aa4ff5458902  paste\PASTE-INTO-ANY-LLM.txt
+  64cddeee12d0a9426a95219122a24e1dd6868c91b399c307abb023439fe4cddb  runtime\dreameros-boot-canon-stable-prefix.json
+  ba0cdc46b73cc0f3817f06c4f39565ba4b72b07ce40c159e132e5f4b811a1d11  manifest\dreameros-boot-canon.json
