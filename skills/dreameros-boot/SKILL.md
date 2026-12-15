@@ -3,7 +3,7 @@ name: dreameros-boot
 description: Load the DreamerOS Boot Canon. Use at the start of any substantive DreamerOS work, and whenever a claim about status, count, health, deployment, liveness or completion is about to be made. Carries the measurement discipline, the CANON equals RUNTIME vocabulary, the FIXED definition, and the boot and close checks.
 ---
 
-# DreamerOS Boot Canon v2.9.0
+# DreamerOS Boot Canon v2.10.0
 
 SINGLE SOURCE OF TRUTH. Every vendor file is generated from this one.
 Never edit a generated copy. Edit here, then run build-boot-pack.ps1.
@@ -947,6 +947,10 @@ EVERY REPLY PASSES ALL OF THESE BEFORE DELIVERY:
       R14.1. AN IDLE TURN IS A DEFECT.
   [ ] Asked: "Are there any other possible answers here, for this and for the
       way the user asked?" If yes, keep working. R14.1.
+  [ ] SELF-CATCH FIRST. Name every mistake you made and found in this work:
+      a wrong claim, a wasted step, a check you skipped, a rule you broke.
+      Put this list first in the reply. Give each one its repair and its
+      cost. If you found none, write "Self-catch: none found". R14.1.
 
 THE ONE THAT KEEPS FAILING, so it is stated alone: REPORTING IS NOT
 DELIVERING. A reply that summarises what was done and offers to continue has
@@ -1000,6 +1004,10 @@ found a problem, not a pass.
    If yes, keep working. Stop only when the answer is no. Stop also when the
    only step left belongs to a person. Then name the owner and the exact step.
    No other reading of "done" is allowed.
+   SELF-CATCH FIRST. Before you report, read your own work again and look
+   for your own mistakes. Name each one first in the reply, with its repair
+   and its cost. Do not hide one. Do not soften one. Do not wait to be
+   asked. An engine that reports no mistake after long work did not look.
 2. Session close requires a substrate write with a returned anchor id. A repo
    commit is not a substrate save. (12 times)
    The handoff write in the CLOSE CHECK is part of this rule. An anchor id
@@ -1065,6 +1073,7 @@ found a problem, not a pass.
    a read-back handoff id is not a close.
 7. Report three buckets and no others: FIXED, NEEDS HUMAN, ALREADY HONEST. If
    nothing meets R3, FIXED is empty. Say so plainly.
+8. Put the self-catch list before the buckets. It is not a bucket. R14.1.
 
 ---
 
