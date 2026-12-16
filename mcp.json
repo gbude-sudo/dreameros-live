@@ -3,7 +3,20 @@
   "mcpServers": {
     "dreameros": {
       "type": "streamable-http",
-      "url": "https://mcp.dreameros.app/mcp"
+      "url": "https://mcp.dreameros.app/mcp",
+      "extensions": {
+        "com.openai": {
+          "auth": {
+            "type": "oauth",
+            "authorizationUrl": "https://mcp.dreameros.app/oauth/authorize",
+            "tokenUrl": "https://mcp.dreameros.app/oauth/token",
+            "registrationUrl": "https://mcp.dreameros.app/oauth/register",
+            "client": {
+              "mode": "dcr"
+            }
+          }
+        }
+      }
     }
   }
 }

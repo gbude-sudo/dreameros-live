@@ -196,8 +196,8 @@ function Assert-Source {
     Get-Content -Raw -LiteralPath $mcp | ConvertFrom-Json | Out-Null
     Get-Content -Raw -LiteralPath $cursorMcp | ConvertFrom-Json | Out-Null
     Get-Content -Raw -LiteralPath $hooks | ConvertFrom-Json | Out-Null
-    if ((Get-Content -Raw -LiteralPath $mcp) -match 'Authorization' -or
-        (Get-Content -Raw -LiteralPath $cursorMcp) -match 'Authorization') {
+    if ((Get-Content -Raw -LiteralPath $mcp) -match '"authorization"\s*:' -or
+        (Get-Content -Raw -LiteralPath $cursorMcp) -match '"authorization"\s*:') {
         throw 'Cursor plugin MCP config must not contain an Authorization header.'
     }
     $bootSource = Join-Path $RepoRoot 'bootpack\out\cursor\dreameros-global-plugin-pointer.mdc'
