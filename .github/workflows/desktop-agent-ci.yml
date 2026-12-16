@@ -17,6 +17,8 @@ on:
       - "scripts/test_private_quote_scan.py"
       - "scripts/public_surface_gate.py"
       - "scripts/test_public_surface_gate.py"
+      - "scripts/build_openai_bundle.py"
+      - "scripts/test_build_openai_bundle.py"
       - "scripts/public_surface_baseline.json"
       - ".claude-plugin/**"
       - "directory/**"
@@ -50,6 +52,8 @@ on:
       - "scripts/test_private_quote_scan.py"
       - "scripts/public_surface_gate.py"
       - "scripts/test_public_surface_gate.py"
+      - "scripts/build_openai_bundle.py"
+      - "scripts/test_build_openai_bundle.py"
       - "scripts/public_surface_baseline.json"
       - ".claude-plugin/**"
       - "directory/**"
@@ -80,6 +84,7 @@ jobs:
       - run: python scripts/public_surface_gate.py
       - run: python -m unittest scripts.test_public_surface_gate -v
       - run: python -m unittest scripts.test_private_quote_scan -v
+      - run: python -m unittest scripts.test_build_openai_bundle -v
       - run: python install/claude-code/tests/policy_setup_test.py
       - run: python install/claude-code/payload/hooks/gate_main_thread_offload.py --self-test
       - run: python -m unittest install/claude-code/tests/test_gate_main_thread_offload.py -v
