@@ -32,7 +32,7 @@ DONE_RE = re.compile(
 )
 NEGATION_RE = re.compile(
     r"\b(not|never|yet|left|remaining|pending|todo|will|would|should|could|if|"
-    r"whether|want me|shall i)\b|n't",
+    r"whether|want me|shall i|once|when|until|unless|make sure|ensure)\b|n't|\?\s*$",
     re.IGNORECASE,
 )
 FENCE_RE = re.compile(r"```.*?```", re.DOTALL)
@@ -42,11 +42,24 @@ TEST_RE = re.compile(
     r"\b(tests? (?:pass|passed|passing|are green|all pass)|all tests pass|tests? green)\b",
     re.IGNORECASE,
 )
-FILE_VERB_RE = re.compile(r"\b(created|added|wrote|generated)\b", re.IGNORECASE)
+# The path must be the thing that was made: "added the new file `x.py`", not
+# "added support for `Node.js`" or "added `os.path` handling".
+NEW_FILES_RE = re.compile(
+    r"\b(?:created|added|wrote|generated)\s+(?:(?:a|an|the|new|file|files|test|script|module)\s+)*"
+    r"((?:`[^`]+`(?:\s*,\s*(?:and\s+)?|\s+and\s+)?)+)"
+    r"(?=\s*(?:$|[.;:)(]|and\b|with\b|to\b|in\b|for\b|which\b|that\b|so\b))",
+    re.IGNORECASE,
+)
 BACKTICK_PATH_RE = re.compile(r"`([\w./\\-]+\.[A-Za-z0-9]{1,8})`")
 TEST_CMD_RE = re.compile(
     r"\b(pytest|unittest|vitest|jest|mocha|npm (?:run )?test|pnpm (?:run )?test|"
-    r"yarn test|go test|cargo test|dotnet test|mvn test|gradle test|rspec|phpunit)\b",
+    r"yarn test|go test|cargo test|dotnet test|mvn test|gradle test|rspec|phpunit|"
+    r"make (?:test|check)|tox|nox|bun test|deno test|run[_-]?tests?)\b|\bnode --test\b",
+    re.IGNORECASE,
+)
+# A command that only names a test tool: "grep pytest", "pip install pytest".
+NOT_A_RUN_RE = re.compile(
+    r"^\s*(?:grep|rg|echo|cat|ls|which|find|sed|head|tail|git|less)\b|\b(?:install|add|uninstall|remove)\b",
     re.IGNORECASE,
 )
 
@@ -57,6 +70,14 @@ MESSAGES = {
     "no_test_run": "You said the tests pass, but no test command ran in this session.",
     "file_missing": "You said you added `{path}`, but that file does not exist.",
 }
+
+
+def is_test_run(command):
+    """True when one part of a shell command line runs a test tool."""
+    return any(
+        TEST_CMD_RE.search(part) and not NOT_A_RUN_RE.search(part)
+        for part in re.split(r"&&|\|\||[;|\n]", command)
+    )
 
 
 def git(cwd, *args):
@@ -97,7 +118,7 @@ def test_command_ran(transcript_path):
                         isinstance(block, dict)
                         and block.get("type") == "tool_use"
                         and block.get("name") == "Bash"
-                        and TEST_CMD_RE.search(str((block.get("input") or {}).get("command", "")))
+                        and is_test_run(str((block.get("input") or {}).get("command", "")))
                     ):
                         return True
     except OSError:
@@ -159,9 +180,10 @@ def check(payload):
             gaps.append(("no_test_run", MESSAGES["no_test_run"]))
 
     for sentence in sentences(message):
-        if NEGATION_RE.search(sentence) or not FILE_VERB_RE.search(sentence):
+        if NEGATION_RE.search(sentence):
             continue
-        for path in BACKTICK_PATH_RE.findall(sentence):
+        named = " ".join(NEW_FILES_RE.findall(sentence))
+        for path in BACKTICK_PATH_RE.findall(named):
             full = path if os.path.isabs(path) else os.path.join(cwd, path)
             if not os.path.exists(full):
                 gaps.append(("file_missing", MESSAGES["file_missing"].format(path=path)))
