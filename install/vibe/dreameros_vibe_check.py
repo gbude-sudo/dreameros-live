@@ -19,6 +19,7 @@ import hashlib
 import json
 import os
 import sys
+import time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 for _place in (HERE, os.path.join(HERE, "..", "claude-code", "plugin")):
@@ -38,7 +39,12 @@ def state_file(kind, *parts):
 
 
 def mark(path):
-    os.makedirs(os.path.dirname(path), exist_ok=True)
+    folder = os.path.dirname(path)
+    os.makedirs(folder, exist_ok=True)
+    for name in os.listdir(folder):  # drop markers older than 30 days
+        old = os.path.join(folder, name)
+        if time.time() - os.path.getmtime(old) > 30 * 86400:
+            os.remove(old)
     with open(path, "w", encoding="utf-8") as handle:
         handle.write("1")
 
@@ -46,7 +52,7 @@ def mark(path):
 def on_tool(payload):
     tool_input = payload.get("tool_input")
     command = str(tool_input.get("command", "")) if isinstance(tool_input, dict) else ""
-    if not done_check.TEST_CMD_RE.search(command):
+    if not done_check.is_test_run(command):
         return
     # A subagent has its own session, so its parent also learns of the run.
     for session in (payload.get("session_id"), payload.get("parent_session_id")):

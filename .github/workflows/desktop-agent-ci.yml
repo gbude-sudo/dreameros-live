@@ -93,6 +93,7 @@ jobs:
       - run: python install/claude-code/payload/hooks/gate_dispatch_names_model.py --self-test
       - run: python -m unittest install/claude-code/tests/test_gate_dispatch_names_model.py -v
       - run: python -m unittest install/claude-code/tests/test_done_check.py -v
+      - run: python -m unittest install/claude-code/tests/test_done_check_wording.py -v
       - run: python -m unittest install/claude-code/tests/test_gate_stop_no_half_states.py -v
       - run: python -m unittest install/claude-code/tests/test_gate_reply_sources.py -v
       - run: python -m unittest install/vibe/tests/test_vibe_check.py -v
