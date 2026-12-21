@@ -17,6 +17,9 @@ Start a new Vibe session and run `/hooks`. You see `dreameros-test-runs` and
 
 ## Limits
 
+- The installer needs Python 3.11 or newer. It writes nothing if your hooks file
+  would stop loading.
+- A sentence such as "the CI tests passed yesterday" can cause one extra retry.
 - Vibe Code CLI only. Read against mistral-vibe 3.2.7 on 2026-12-21.
 - The check compares four kinds of claim. It does not judge the answer.
 - "Tests pass" is matched to a test command that ran, not to its result.

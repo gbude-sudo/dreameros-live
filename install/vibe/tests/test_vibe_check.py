@@ -95,6 +95,18 @@ class VibeCheck(unittest.TestCase):
         run("--apply")
         self.assertEqual(read(), first)
 
+    def test_install_refuses_a_file_it_would_break(self):
+        home = self.env["VIBE_HOME"]
+        os.makedirs(home)
+        hooks = pathlib.Path(home, "hooks.toml")
+        for text in ("hooks = []", "broken = ["):
+            hooks.write_text(text, encoding="utf-8")
+            run = subprocess.run([sys.executable, INSTALL, "--apply"], env=self.env,
+                                 capture_output=True, text=True, timeout=20)
+            self.assertEqual(run.returncode, 1)
+            self.assertEqual(hooks.read_text(encoding="utf-8"), text)
+            self.assertFalse(os.path.exists(os.path.join(home, "dreameros")))
+
 
 if __name__ == "__main__":
     unittest.main()

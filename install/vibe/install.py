@@ -15,6 +15,11 @@ import shutil
 import sys
 import time
 
+try:
+    import tomllib
+except ImportError:  # Python 3.10 and older
+    tomllib = None
+
 HERE = os.path.dirname(os.path.abspath(__file__))
 SOURCES = (
     os.path.join(HERE, "dreameros_vibe_check.py"),
@@ -60,15 +65,25 @@ def main(argv):
     if "--apply" not in argv:
         print("Nothing written. Add --apply to write it.")
         return 0
+    command = hook_command(os.path.join(folder, "dreameros_vibe_check.py"), os.name == "nt")
+    added = "" if present else TEMPLATE % {"command": command}
+    if tomllib is None:
+        print("Python 3.11 or newer is needed. Nothing written.")
+        return 1
+    try:
+        tomllib.loads(old + added)
+    except tomllib.TOMLDecodeError as error:
+        print("Nothing written. Adding hooks would break %s: %s" % (hooks, error))
+        print("Remove a line such as 'hooks = []' from that file, then run this again.")
+        return 1
     os.makedirs(folder, exist_ok=True)
     for source in SOURCES:
         shutil.copyfile(source, os.path.join(folder, os.path.basename(source)))
     if not present:
         if old:
             shutil.copyfile(hooks, "%s.%d.bak" % (hooks, int(time.time())))
-        command = hook_command(os.path.join(folder, "dreameros_vibe_check.py"), os.name == "nt")
         with open(hooks, "a", encoding="utf-8") as handle:
-            handle.write(TEMPLATE % {"command": command})
+            handle.write(added)
     print("Installed. Start a new Vibe session, then run /hooks to see both.")
     return 0
 
