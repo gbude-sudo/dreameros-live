@@ -6,6 +6,7 @@ release of the plugin yet, so entries are dated, not numbered.
 
 ## Unreleased
 
+- Add `scripts/build_perplexity_bundle.py`. It packs `plugin.json`, a two-field `mcp.json` and `skills/` as a ZIP for Perplexity (Computer, the Mac app and the CLI), and refuses a package that breaks Perplexity's published limits. No hooks are packed, because Perplexity does not run them. Nothing is uploaded. Test: `scripts/test_build_perplexity_bundle.py`, in CI.
 - Add the done check for Mistral Vibe Code under `install/vibe/`. When the agent says work is pushed, saved, added or tested and the claim does not match, the answer goes back once with the reason. The claim rules are shared with the Claude Code check.
 - Done check: fewer false alarms. Advice, questions and names such as `Node.js` are no longer read as claims. `make test`, `tox`, `bun test` and `node --test` count as test runs. `grep pytest` and `pip install pytest` do not.
 - Boot canon v2.10.0. Self-catch first. R14 item 1, the Layer 3 output gate and the close check now tell every engine to read its own work again, name each of its own mistakes first in the reply with the repair and the cost, and write "Self-catch: none found" when it found none. Rule count is unchanged at 45. Source and floor only: the generated copies under `bootpack/out`, `cursor/rules` and `skills/dreameros-boot` need the CI rebuilt-carriers patch, or `bootpack/build-boot-pack.ps1 -Install` on Windows. HC order 2026-12-15.
