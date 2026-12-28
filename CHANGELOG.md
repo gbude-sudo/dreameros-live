@@ -6,6 +6,7 @@ release of the plugin yet, so entries are dated, not numbered.
 
 ## Unreleased
 
+- Claude plugin manifest: list the hosts the plugin reaches under `network.hosts`. `mcp.dreameros.app` is the MCP connection. `app.dreameros.app` is the page the boot skill tells the agent to open. The hook reaches no host. The field does not allow or block any host.
 - Add `scripts/build_perplexity_bundle.py`. It packs `plugin.json`, a two-field `mcp.json` and `skills/` as a ZIP for Perplexity (Computer, the Mac app and the CLI), and refuses a package that breaks Perplexity's published limits. No hooks are packed, because Perplexity does not run them. Nothing is uploaded. Test: `scripts/test_build_perplexity_bundle.py`, in CI.
 - Add the done check for Mistral Vibe Code under `install/vibe/`. When the agent says work is pushed, saved, added or tested and the claim does not match, the answer goes back once with the reason. The claim rules are shared with the Claude Code check.
 - Done check: fewer false alarms. Advice, questions and names such as `Node.js` are no longer read as claims. `make test`, `tox`, `bun test` and `node --test` count as test runs. `grep pytest` and `pip install pytest` do not.

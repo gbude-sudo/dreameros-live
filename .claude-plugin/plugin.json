@@ -18,5 +18,11 @@
     "mcp",
     "continuity"
   ],
-  "hooks": "./install/claude-code/plugin/hooks.json"
+  "hooks": "./install/claude-code/plugin/hooks.json",
+  "network": {
+    "hosts": [
+      "mcp.dreameros.app",
+      "app.dreameros.app"
+    ]
+  }
 }
