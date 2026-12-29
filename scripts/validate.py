@@ -331,6 +331,25 @@ def check_model_tiered_offload_mirror() -> None:
         fail("model-tiered-offload canonical entrypoint: provider reference is not discoverable")
 
 
+def check_one_path_skill_mirrors() -> None:
+    source = ROOT / "skills" / "one-path" / "SKILL.md"
+    mirrors = (
+        ROOT / "install" / "claude-code" / "payload" / "skills" / "one-path" / "SKILL.md",
+        ROOT / "install" / "codex" / "payload" / "skills" / "one-path" / "SKILL.md",
+    )
+    try:
+        source_bytes = source.read_bytes()
+    except OSError as exc:
+        fail(f"one-path canonical skill: unreadable ({exc})")
+        return
+    for mirror in mirrors:
+        try:
+            if mirror.read_bytes() != source_bytes:
+                fail(f"one-path mirror: byte drift in {mirror.relative_to(ROOT)}")
+        except OSError as exc:
+            fail(f"one-path mirror: unreadable {mirror.relative_to(ROOT)} ({exc})")
+
+
 def check_life_of_intent_skill_mirrors() -> None:
     source = ROOT / "skills" / "dreameros-life-of-intent" / "SKILL.md"
     mirrors = (
@@ -1593,6 +1612,7 @@ def main() -> int:
     check_skills()
     check_model_tiered_offload_mirror()
     check_life_of_intent_skill_mirrors()
+    check_one_path_skill_mirrors()
     check_claude_payload_agents()
     check_cursor_plugin()
     check_cursor_component_name_uniqueness()

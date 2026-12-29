@@ -78,6 +78,7 @@ dreameros/
   skills/
     dreameros-boot/              vendor-neutral boot canon
     dreameros-life-of-intent/    one automatic DreamWeaver request path
+    one-path/                    one checked path for any request, in twelve labeled steps
     dreameros-continuity/        compatibility mode for continuity
     dreameros-verified-answers/  compatibility mode for verification
     dreameros-verified-routing/  compatibility mode for model routing

@@ -6,6 +6,7 @@ release of the plugin yet, so entries are dated, not numbered.
 
 ## Unreleased
 
+- Add the skill `one-path` under `skills/`, with copies in the Claude Code and Codex installer payloads. It is one checked path for any request: twelve labeled steps, a job table and standing floors. The text matches the gateway repo's copy except the last section, which says the merge map stays in the gateway repo and is not shipped here. No version change.
 - Claude plugin manifest: list the hosts the plugin reaches under `network.hosts`. `mcp.dreameros.app` is the MCP connection. `app.dreameros.app` is the page the boot skill tells the agent to open. The hook reaches no host. The field does not allow or block any host.
 - Add `scripts/build_perplexity_bundle.py`. It packs `plugin.json`, a two-field `mcp.json` and `skills/` as a ZIP for Perplexity (Computer, the Mac app and the CLI), and refuses a package that breaks Perplexity's published limits. No hooks are packed, because Perplexity does not run them. Nothing is uploaded. Test: `scripts/test_build_perplexity_bundle.py`, in CI.
 - Add the done check for Mistral Vibe Code under `install/vibe/`. When the agent says work is pushed, saved, added or tested and the claim does not match, the answer goes back once with the reason. The claim rules are shared with the Claude Code check.
