@@ -99,7 +99,7 @@ install/claude-code/
   payload/
     agents/       15 subagent definitions
     hooks/        18 hook scripts, 13 bash and 5 python
-    skills/       18 skill definitions
+    skills/       20 skill definitions
     CLAUDE.md     the canon file
     settings.fragment.json  permissions and hook registrations to merge
 ```
@@ -173,6 +173,7 @@ stay unchanged. On non-Windows systems, registrations keep the portable
 | --- | --- |
 | braid-coordination | run parallel work strands safely with beacon, pulse, and seal messages |
 | dreamer-sync | the check-populate-sync loop for substrate and git across all repos |
+| dreameros-life-of-intent | one automatic DreamWeaver request path |
 | estate-branch-triage | classify every local branch and stash before any merge or cleanup |
 | estate-pulse | the seven-source morning sweep of the estate |
 | external-mcp-client-onboard | wire a third-party MCP client into the DreamerOS registration door |
@@ -181,6 +182,7 @@ stay unchanged. On non-Windows systems, registrations keep the portable
 | live-error-triage | triage a production error down to a minimal cited fix |
 | model-tiered-offload | pick the subagent model tier by who checks the output |
 | oauth-setup | cited steps for the operator to register an OAuth app for a connector |
+| one-path | one checked path for any request, in twelve labeled steps |
 | p37-truth-audit | check every marketing claim against the shipped runtime |
 | plain-language | rewrite text into Simplified Technical English without losing evidence |
 | pr-unstick-behind | detect and clear auto-merge PRs stuck at BEHIND |
