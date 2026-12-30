@@ -23,6 +23,8 @@ on:
       - "scripts/build_perplexity_bundle.py"
       - "scripts/test_build_perplexity_bundle.py"
       - "scripts/public_surface_baseline.json"
+      - "scripts/destructive_command_cases.json"
+      - "scripts/test_destructive_command_guard.py"
       - ".claude-plugin/**"
       - "directory/**"
       - "governance/**"
@@ -61,6 +63,8 @@ on:
       - "scripts/build_perplexity_bundle.py"
       - "scripts/test_build_perplexity_bundle.py"
       - "scripts/public_surface_baseline.json"
+      - "scripts/destructive_command_cases.json"
+      - "scripts/test_destructive_command_guard.py"
       - ".claude-plugin/**"
       - "directory/**"
       - "governance/**"
@@ -92,6 +96,7 @@ jobs:
       - run: python -m unittest scripts.test_private_quote_scan -v
       - run: python -m unittest scripts.test_build_openai_bundle -v
       - run: python -m unittest scripts.test_build_perplexity_bundle -v
+      - run: python -m unittest scripts.test_destructive_command_guard -v
       - run: python install/claude-code/tests/policy_setup_test.py
       - run: python install/claude-code/payload/hooks/gate_main_thread_offload.py --self-test
       - run: python -m unittest install/claude-code/tests/test_gate_main_thread_offload.py -v

@@ -20,7 +20,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 FAILS: list[str] = []
-CURSOR_HOOK_CASE_FLOOR = 219
+CURSOR_HOOK_CASE_FLOOR = 223
 
 NAME_RE = re.compile(r"^[a-z0-9]([a-z0-9]|[-.](?=[a-z0-9])){0,62}[a-z0-9]$|^[a-z0-9]$")
 SECRET_RE = re.compile(
