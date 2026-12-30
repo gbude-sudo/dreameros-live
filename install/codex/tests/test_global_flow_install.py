@@ -48,6 +48,7 @@ class GlobalFlowInstallTests(unittest.TestCase):
             self.assertEqual(first.returncode, 0, first.stdout + first.stderr)
             self.assertTrue((home / "dreameros" / "CONTROL_MANIFEST.json").is_file())
             self.assertTrue((home / "dreameros" / "adapters" / "gate_gateway_boot_codex.py").is_file())
+            self.assertTrue((home / "dreameros" / "adapters" / "gate_destructive_command.py").is_file())
             self.assertTrue((home / "skills" / "dreameros-control-router" / "SKILL.md").is_file())
             self.assertEqual(len(list((home / "agents").glob("*.toml"))), 17)
             hooks = json.loads((home / "hooks.json").read_text(encoding="utf-8"))
@@ -55,6 +56,8 @@ class GlobalFlowInstallTests(unittest.TestCase):
             self.assertEqual(hooks["hooks"]["Stop"][0]["hooks"][0]["command"], "owner-stop")
             prompt_commands = [hook.get("commandWindows") for group in hooks["hooks"]["UserPromptSubmit"] for hook in group["hooks"]]
             self.assertIn('python "' + str(home).replace("\\", "/") + '/dreameros/adapters/gate_gateway_boot_codex.py"', prompt_commands)
+            guard_commands = [hook.get("commandWindows") for group in hooks["hooks"]["PreToolUse"] for hook in group["hooks"]]
+            self.assertIn('python "' + str(home).replace("\\", "/") + '/dreameros/adapters/gate_destructive_command.py"', guard_commands)
             config = (home / "config.toml").read_text(encoding="utf-8")
             self.assertIn("[mcp_servers.owner]", config)
             self.assertIn("[agents]", config)

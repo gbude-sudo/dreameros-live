@@ -32,7 +32,7 @@ STATE_ROOT = Path(os.environ.get("DREAMEROS_CURSOR_STATE_DIR") or (Path.home() /
 TRANSCRIPT_ROOT = Path(os.environ.get("DREAMEROS_CURSOR_TRANSCRIPT_ROOT") or (Path.home() / ".cursor" / "projects"))
 SIGNATURE_LOG = STATE_ROOT / "hook-signatures.jsonl"
 BOOT_STATE_FILE = STATE_ROOT / "boot-state.json"
-SELF_TEST_CASE_FLOOR = 219
+SELF_TEST_CASE_FLOOR = 223
 DREAMEROS_MCP_URL = "https://mcp.dreameros.app/mcp"
 ALLOWED_DREAMEROS_MCP_SERVERS = {"dreameros-platform"}
 PARITY_HEALTH_SUBAGENTS = {
@@ -55,9 +55,22 @@ HANDOFF_PROJECTION_MAX_CHARS = 1600
 
 BOOT_CONTEXT = """DreamerOS Cursor boot: dreameros_session_package is the only required boot call. Call it first. It carries the full Boot Canon and a handoff summary. Accept a package only when its canonical UTC composed_at plus integer ttl_seconds (1 through 3600) is fresh with no more than 60 seconds of clock skew; an optional expires_at is not alternate authority. When the package directs it or the assigned task needs read-only enrichment, call in this order: dreameros_session_handoff_read for the full record when present, dreameros_context and use its SCS as the read-only current-state channel, scoped dreameros_recall, then relevant dreameros_canon. If metadata-first package_continuation is present, the agent must fetch parts 1 through N with the same tool, verify per-part hashes, order, user-bound package_id/content_hash, reassemble, and verify the full wrapper/body hash before proceeding. This raw hook can validate only the complete result it receives; failed reconstruction is BLOCKED. Match the package engine to the active model family; if Cursor does not expose it, request neutral Markdown with engine=chatgpt and identify client=cursor in project_context. Read the repository AGENTS.md, CLAUDE.md, nested instructions, current handoff, deployment guide, and Git state. Use local files and tests for execution. Report CONNECTED, PARTIALLY CONNECTED, or BLOCKED. Preserve parallel work and secret values. Do not branch, commit, push, merge, deploy, publish, sign, change credentials, incur explicit paid verification depth, or touch production without current Human Conductor authority. At close, verify the diff and checks, persist a concise DreamerOS handoff, and read it back."""
 
+# Options that sit between `git` and its verb. shell_decision removes them
+# before the patterns below run, so `git -C repo reset --hard` reads the same as
+# `git reset --hard`.
+GIT_GLOBAL_OPTIONS_RE = re.compile(
+    r"""\bgit(?:\.exe)?(?P<options>(?:\s+(?:"""
+    r"""(?:-c|--git-dir|--work-tree|--namespace|--super-prefix|--config-env|--attr-source)(?:\s+|=)(?:"[^"]*"|'[^']*'|[^\s"']+)"""
+    r"""|--exec-path=\S+|--no-pager|--paginate|-p|--bare|--no-replace-objects|--literal-pathspecs|--no-optional-locks))+)(?=\s)""",
+    re.IGNORECASE,
+)
+
 DESTRUCTIVE_SHELL = (
     r"\bgit\s+reset\s+--hard\b",
-    r"\bgit\s+clean\b(?=[^\r\n]*(?:-[^\s]*f|--force)\b)",
+    r"\bgit\s+clean\b(?=[^\r\n]*(?:\s-[a-z]*f[a-z]*|--force)\b)",
+    r"\bgit\s+reset\b(?=[^\r\n]*\s--hard\b)",
+    r"\bgit\s+stash\s+(?:drop|clear)\b",
+    r"\bgit\s+worktree\s+prune\b",
     r"\bgit\s+checkout\s+--\s",
     r"\bgit\s+checkout\b(?=[^\r\n]*(?:-[^\s]*f|--force)\b)",
     r"\bgit\s+restore\b",
@@ -953,7 +966,7 @@ def _permission(value: str, message: str = "") -> dict[str, Any]:
 
 
 def shell_decision(command: str) -> dict[str, Any]:
-    lowered = command.lower()
+    lowered = GIT_GLOBAL_OPTIONS_RE.sub("git", command.lower().replace("git.exe", "git"))
     if any(re.search(pattern, lowered, re.IGNORECASE) for pattern in DESTRUCTIVE_SHELL):
         return _permission(
             "deny",
@@ -2089,6 +2102,10 @@ def self_test() -> int:
         ("powershell remove", shell_decision("Remove-Item -Recurse ./victim"), "permission", "deny"),
         ("cmd remove", shell_decision("cmd /c rd /s /q victim"), "permission", "deny"),
         ("git clean split flags", shell_decision("git clean -d -f"), "permission", "deny"),
+        ("git clean combined flags", shell_decision("git clean -xfd"), "permission", "deny"),
+        ("git reset behind -C", shell_decision("git -C ./repo reset --hard"), "permission", "deny"),
+        ("git push behind quoted -C", shell_decision('git -C "./my repo" push origin x --force'), "permission", "deny"),
+        ("git worktree prune", shell_decision("git worktree prune"), "permission", "deny"),
         ("git checkout force", shell_decision("git checkout -f ."), "permission", "deny"),
         ("git branch force delete", shell_decision("git branch --delete --force old"), "permission", "deny"),
         ("sudo remove", shell_decision("sudo rm -rf ./victim"), "permission", "deny"),

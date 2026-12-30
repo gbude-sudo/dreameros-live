@@ -81,6 +81,16 @@
         ]
       },
       {
+        "matcher": "Bash|PowerShell",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "__DREAMEROS_PYTHON_COMMAND__ \"__DREAMEROS_CLAUDE_HOME__/hooks/gate_destructive_command.py\"",
+            "timeout": 10
+          }
+        ]
+      },
+      {
         "matcher": "Agent|Task",
         "hooks": [
           {
